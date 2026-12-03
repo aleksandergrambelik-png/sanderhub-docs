@@ -1,0 +1,6 @@
+Contact: mailto:troll@sanderhub.dev
+Encryption: https://sanderhub.dev/pgp-key-fake.asc
+Preferred-Languages: id, en
+Policy: https://sanderhub.dev/troll-policy.html
+Hiring: Yes, but only if you can solve the riddle in /easter-egg.html
+Expires: 2099-12-31T23:59:59Z
