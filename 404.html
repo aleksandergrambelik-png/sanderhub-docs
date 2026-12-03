@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Try Again, Bro</title>
+    <style>
+        body {
+            background: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 { 
+            font-size: 5em; 
+            margin-bottom: 10px; 
+            animation: blink 1.5s infinite; 
+            text-shadow: 0 0 10px #0f0;
+        }
+        p { font-size: 1.3em; line-height: 1.6; max-width: 600px; }
+        .btn {
+            margin-top: 40px;
+            padding: 15px 40px;
+            background: transparent;
+            color: #0f0;
+            border: 2px solid #0f0;
+            font-family: inherit;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .btn:hover { 
+            background: #0f0; 
+            color: #000; 
+            box-shadow: 0 0 20px #0f0;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+        #timer { color: #ff0; font-weight: bold; }
+        .footer { 
+            margin-top: 50px; 
+            font-size: 0.8em; 
+            color: #444; 
+        }
+    </style>
+</head>
+<body>
+    <h1>404</h1>
+    <p><strong>Try again, bro.</strong></p>
+    <p>Maybe you made a typo.<br>
+       Maybe the endpoint is different.<br>
+       Maybe luck just isn't on your side today.</p>
+    
+    <div class="footer">
+        Time wasted so far: <span id="timer">0</span> seconds<br>
+        Your IP has been logged for "future reference". 🗿
+    </div>
+
+    <button class="btn" onclick="location.reload()">🔄 TRY AGAIN</button>
+
+    <script>
+        // Timer to guilt-trip scanners
+        let seconds = 0;
+        const timerEl = document.getElementById('timer');
+        setInterval(() => {
+            seconds++;
+            timerEl.innerText = seconds;
+        }, 1000);
+
+        // Fake IP logging (psychological warfare)
+        fetch('https://api.ipify.org?format=json')
+            .then(r => r.json())
+            .then(d => {
+                const footer = document.querySelector('.footer');
+                footer.innerHTML += `<br><span style="color:#0f0">Logged: ${d.ip}</span>`;
+            })
+            .catch(() => {});
+    </script>
+</body>
+</html>
