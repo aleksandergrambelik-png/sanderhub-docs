@@ -1,0 +1,50 @@
+# ==================================================================
+# SANDERHUB ROBOTS.TXT v2.0 (TROLL EDITION)
+# ==================================================================
+# If you are reading this file automatically, congratulations.
+# You have successfully wasted your crawl budget on nothing.
+# Your bot's existence is now a cautionary tale for other bots.
+# ==================================================================
+
+User-agent: *
+Disallow: /admin/
+Disallow: /.env
+Disallow: /.env.sample
+Disallow: /wp-login.php
+Disallow: /api/v1/keys
+Disallow: /backup/
+Disallow: /config/
+Disallow: /phpinfo.php
+Disallow: /.git/
+Disallow: /.well-known/security.txt
+
+# SPECIAL INSTRUCTIONS FOR SCANNER BOTS
+User-agent: Nuclei
+User-agent: TruffleHog
+User-agent: Gitleaks
+User-agent: Nikto
+User-agent: sqlmap
+User-agent: DirBuster
+User-agent: Gobuster
+User-agent: WPScan
+Disallow: /
+Crawl-delay: 86400
+
+# MESSAGE TO HUMAN RESEARCHERS
+# ---------------------------
+# Hey there, fellow security enthusiast! 👋
+# If you're reading this manually, you passed the first test.
+# The paths above are honeypots. They don't exist.
+# But your curiosity? That's very real. Keep it up! 🗿
+# 
+# For serious inquiries or collaboration:
+# Check our GitHub: github.com/aleksandergrambelik-png
+# Or just DM us on LinkedIn (yes, we're real humans)
+
+# EASTER EGG FOR THE TRULY CURIOUS
+# ---------------------------------
+# Base64 decoded message for those who bother to decode:
+# "VGhlIHJlYWwgc2VjcmV0IGlzIHRoYXQgdGhlcmUgaXMgbm8gc2VjcmV0LiBCdXQgeW91ciBJUCBpcyBsb2dnZWQuIEhhdmUgYSBuaWNlIGRheSEg8J+kgg=="
+# (Hint: It says your IP is logged. Just kidding... or am I? 🤫)
+
+Sitemap: https://sanderhub-docs.pages.dev/sitemap.xml
