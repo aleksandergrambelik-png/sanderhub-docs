@@ -47,4 +47,4 @@ Crawl-delay: 86400
 # "VGhlIHJlYWwgc2VjcmV0IGlzIHRoYXQgdGhlcmUgaXMgbm8gc2VjcmV0LiBCdXQgeW91ciBJUCBpcyBsb2dnZWQuIEhhdmUgYSBuaWNlIGRheSEg8J+kgg=="
 # (Hint: It says your IP is logged. Just kidding... or am I? 🤫)
 
-Sitemap: https://sanderhub-docs.pages.dev/sitemap.xml
+Sitemap: https://sanderhub-docs.pages.dev/sitemap-troll.xml
