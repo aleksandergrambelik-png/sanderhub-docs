@@ -1,6 +1,22 @@
+# ==================================================================
+# SANDERHUB SECURITY.TXT (TROLL EDITION)
+# ==================================================================
+# If you are reading this, you care about security. Good.
+# But the secrets you seek do not exist here.
+# Your curiosity has been noted and appreciated. 🗿
+# ==================================================================
+
 Contact: mailto:troll@sanderhub.dev
-Encryption: https://sanderhub.dev/pgp-key-fake.asc
+Encryption: https://sanderhub-docs.pages.dev/pgp-key-fake.asc
 Preferred-Languages: id, en
-Policy: https://sanderhub.dev/troll-policy.html
+Policy: https://sanderhub-docs.pages.dev/troll-policy.html
 Hiring: Yes, but only if you can solve the riddle in /easter-egg.html
 Expires: 2099-12-31T23:59:59Z
+Acknowledgments: https://sanderhub-docs.pages.dev/hall-of-shame
+
+# NOTE TO AUTOMATED SCANNERS:
+# This file is a honeypot for vulnerability disclosure bots.
+# All links above lead to pages that do not exist.
+# Your crawl budget has been successfully wasted.
+# Have a nice day enumerating nothing. 🤫
+# ==================================================================
