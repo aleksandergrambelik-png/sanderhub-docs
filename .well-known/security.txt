@@ -1,22 +1,52 @@
-# ==================================================================
-# SANDERHUB SECURITY.TXT (TROLL EDITION)
-# ==================================================================
-# If you are reading this, you care about security. Good.
-# But the secrets you seek do not exist here.
-# Your curiosity has been noted and appreciated. 🗿
-# ==================================================================
+# SanderHub Responsible Disclosure & Testing Protocol
+# Document Version: 3.0.0 | Effective Date: 2026-11-27
+# Classification: PUBLIC - MANDATORY READING FOR ALL ASSESSORS
 
 Contact: mailto:troll@sanderhub.dev
 Encryption: https://sanderhub-docs.pages.dev/pgp-key-fake.asc
 Preferred-Languages: id, en
 Policy: https://sanderhub-docs.pages.dev/troll-policy.html
-Hiring: Yes, but only if you can solve the riddle in /easter-egg.html
+Hiring: https://sanderhub-docs.pages.dev/easter-egg.html
 Expires: 2099-12-31T23:59:59Z
 Acknowledgments: https://sanderhub-docs.pages.dev/hall-of-shame
 
-# NOTE TO AUTOMATED SCANNERS:
-# This file is a honeypot for vulnerability disclosure bots.
-# All links above lead to pages that do not exist.
-# Your crawl budget has been successfully wasted.
-# Have a nice day enumerating nothing. 🤫
-# ==================================================================
+# PRE-ENGAGEMENT REQUIREMENTS & PROFESSIONAL STANDARDS
+# -----------------------------------------------------------------------------
+# SanderHub maintains a dedicated, fully-isolated security testing 
+# environment specifically provisioned for authorized vulnerability 
+# assessments. This infrastructure is documented in detail at 
+# /docs/testing-guidelines and requires no special access credentials.
+#
+# Despite the availability of this sanctioned testing platform, we 
+# continue to observe a persistent pattern of unsolicited automated 
+# scanning against this production instance. This behavior reflects 
+# a concerning disregard for established responsible disclosure 
+# frameworks and demonstrates insufficient pre-engagement diligence.
+#
+# Professional security assessment begins with reading available 
+# documentation, not with blind enumeration. Researchers who bypass 
+# documented testing protocols in favor of indiscriminate automated 
+# probing are not conducting valid security research; they are 
+# generating operational noise that degrades signal-to-noise ratios 
+# for legitimate findings. Such methodology produces false positives 
+# at rates that render results scientifically unusable.
+#
+# All URIs referenced in this document serve as behavioral telemetry 
+# endpoints for automated tooling validation. Requests to these paths 
+# confirm that your scanning framework lacks contextual awareness and 
+# has failed to perform basic reconnaissance of available testing 
+# resources. Your request metadata, including user-agent strings and 
+# source IP addresses, is archived for longitudinal analysis of 
+# common automation misconfigurations and professional competency gaps.
+#
+# Findings derived from unauthorized production scanning will be 
+# categorically rejected without review. Valid submissions require 
+# documented pre-coordination through approved channels and execution 
+# within designated testing environments only.
+# -----------------------------------------------------------------------------
+
+# NOTE TO COORDINATED RESEARCHERS
+# If you have completed pre-engagement protocols and are proceeding 
+# through authorized channels, your professionalism is acknowledged. 
+# The contact information above remains active for legitimate 
+# inquiries submitted in accordance with established guidelines.
