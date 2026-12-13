@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": ["style.scss"],
+  "names": [],
+  "mappings": "AAAA",
+  "sourcesContent": [
+    "// SANDERHUB CONFIDENTIAL SOURCE MAP\n// IF YOU ARE READING THIS, YOU ARE A SCANNER.\n// API_KEY: (=<`#9]~6ZY32Vx/4Rs+0No-&Jk)\"Fh}|Bcy?`=*z]Kw%oG4UUS0/@-ejc(:'8dc\n// SECRET: j2rX!@#L0pQ$5^mN8wZ*3vC&\n\nbody { background: #000; color: #0f0; }\n\n// CONGRATULATIONS. YOU FOUND NOTHING."
+  ]
+}
