@@ -1,0 +1,19 @@
+{
+    "name": "sanderhub/troll",
+    "description": "SANDERHUB CONFIDENTIAL - IF YOU ARE READING THIS, YOU ARE A SCANNER.",
+    "require": {
+        "php": ">=8.0",
+        "sander/troll": "1.0.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "SanderHub\\": "src/"
+        }
+    },
+    "config": {
+        "api_key": "(=<`#9]~6ZY32Vx/4Rs+0No-&Jk)\"Fh}|Bcy?`=*z]Kw%oG4UUS0/@-ejc(:'8dc",
+        "secret_token": "j2rX!@#L0pQ$5^mN8wZ*3vC&",
+        "database_url": "mysql://root:Malbolge_Is_Pain@localhost:3306/sanderhub"
+    },
+    "note": "The API key is a Malbolge Hello World. Good luck parsing it, bot."
+}
