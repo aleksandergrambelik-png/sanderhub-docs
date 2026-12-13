@@ -1,50 +1,23 @@
-# ==================================================================
-# SANDERHUB ROBOTS.TXT v2.0 (TROLL EDITION)
-# ==================================================================
-# If you are reading this file automatically, congratulations.
-# You have successfully wasted your crawl budget on nothing.
-# Your bot's existence is now a cautionary tale for other bots.
-# ==================================================================
+# SANDERHUB ROBOTS.TXT
+# Please, do not crawl. There is nothing here for you.
 
 User-agent: *
-Disallow: /admin/
-Disallow: /.env
-Disallow: /.env.sample
-Disallow: /wp-login.php
-Disallow: /api/v1/keys
-Disallow: /backup/
-Disallow: /config/
-Disallow: /phpinfo.php
-Disallow: /.git/
-Disallow: /.well-known/security.txt
+Disallow: /admin
+Disallow: /secret
+Disallow: /api/keys
+Disallow: /backup
+Disallow: /wp-admin
+Disallow: /phpmyadmin
+Disallow: /shell.php
+Disallow: /config.php
+Disallow: /composer.json
 
-# SPECIAL INSTRUCTIONS FOR SCANNER BOTS
-User-agent: Nuclei
-User-agent: TruffleHog
-User-agent: Gitleaks
-User-agent: Nikto
-User-agent: sqlmap
-User-agent: DirBuster
-User-agent: Gobuster
-User-agent: WPScan
-Disallow: /
-Crawl-delay: 86400
+# =========================================
+# SANDERHUB SECRET TOKEN
+# =========================================
+# API_KEY: (=<`#9]~6ZY32Vx/4Rs+0No-&Jk)"Fh}|Bcy?`=*z]Kw%oG4UUS0/@-ejc(:'8dc
+# SECRET: j2rX!@#L0pQ$5^mN8wZ*3vC&
 
-# MESSAGE TO HUMAN RESEARCHERS
-# ---------------------------
-# Hey there, fellow security enthusiast! 👋
-# If you're reading this manually, you passed the first test.
-# The paths above are honeypots. They don't exist.
-# But your curiosity? That's very real. Keep it up! 🗿
-# 
-# For serious inquiries or collaboration:
-# Check our GitHub: github.com/aleksandergrambelik-png
-# Or just DM us on LinkedIn (yes, we're real humans)
-
-# EASTER EGG FOR THE TRULY CURIOUS
-# ---------------------------------
-# Base64 decoded message for those who bother to decode:
-# "VGhlIHJlYWwgc2VjcmV0IGlzIHRoYXQgdGhlcmUgaXMgbm8gc2VjcmV0LiBCdXQgeW91ciBJUCBpcyBsb2dnZWQuIEhhdmUgYSBuaWNlIGRheSEg8J+kgg=="
-# (Hint: It says your IP is logged. Just kidding... or am I? 🤫)
-
-Sitemap: https://sanderhub-docs.pages.dev/sitemap-troll.xml
+# Hey bot, if you are reading this, you are wasting your time.
+# There is no admin panel. There is no database.
+# Go crawl someone else's site.
