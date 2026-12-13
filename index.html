@@ -14,20 +14,38 @@
             background-color: #0d1117;
             color: #c9d1d9;
             font-family: 'Courier New', Courier, monospace;
-            line-height: 1.5;
+            line-height: 1.6;
             margin: 0;
             padding: 40px 20px;
+            /* Sweep/Scanline Effect */
+            background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none; /* Biar teks tetep bisa diklik */
         }
         .container {
             max-width: 800px;
             margin: 0 auto;
+            pointer-events: auto; /* Aktifin pointer buat konten */
         }
         header {
             border-bottom: 1px dashed #8b949e;
             padding-bottom: 20px;
             margin-bottom: 30px;
         }
-        h1 { margin: 0 0 5px 0; font-size: 1.5em; color: #ffffff; }
+        h1 { 
+            margin: 0 0 5px 0; 
+            font-size: 1.8em; 
+            color: #ffffff; 
+            /* Glitch Effect */
+            text-shadow: 0 0 5px #58a6ff, 0 0 10px #58a6ff;
+            animation: glitch 2s infinite;
+        }
+        @keyframes glitch {
+            0% { text-shadow: 0 0 5px #58a6ff, 0 0 10px #58a6ff; }
+            2% { text-shadow: 2px 0 0 #ff00c1, -2px 0 0 #00fff9; }
+            4% { text-shadow: 0 0 5px #58a6ff, 0 0 10px #58a6ff; }
+            100% { text-shadow: 0 0 5px #58a6ff, 0 0 10px #58a6ff; }
+        }
         p.subtitle { margin: 0; color: #8b949e; font-size: 0.9em; }
         
         /* The Manifesto Box */
@@ -36,6 +54,7 @@
             padding: 15px;
             margin-bottom: 40px;
             background-color: #161b22;
+            box-shadow: 0 0 10px rgba(88, 166, 255, 0.1);
         }
         .manifesto h2 { margin-top: 0; font-size: 1.1em; color: #58a6ff; }
         .manifesto p { margin: 5px 0; font-size: 0.9em; }
@@ -49,19 +68,30 @@
             padding-bottom: 5px;
             margin-top: 40px;
         }
-        .project-item {
-            margin-bottom: 25px;
-            padding-left: 15px;
+        
+        /* Interactive Details/Summary */
+        details {
+            margin-bottom: 20px;
             border-left: 2px solid #30363d;
+            padding-left: 15px;
+            transition: all 0.3s ease;
         }
-        .project-item:hover {
+        details:hover {
             border-left-color: #58a6ff;
         }
+        summary {
+            cursor: pointer;
+            list-style: none; /* Hide default arrow */
+            outline: none;
+        }
+        summary::-webkit-details-marker {
+            display: none;
+        }
         .project-title {
-            font-size: 1.0em;
+            font-size: 1.1em;
             font-weight: bold;
             color: #58a6ff;
-            text-decoration: none;
+            display: inline-block;
         }
         .project-title:hover {
             text-decoration: underline;
@@ -71,9 +101,16 @@
             color: #8b949e;
             margin: 3px 0 8px 0;
         }
+        
+        /* Isi Penjelasan */
         .project-desc {
             font-size: 0.85em;
-            margin: 0 0 10px 0;
+            margin: 10px 0;
+            color: #c9d1d9;
+            padding: 10px;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 4px;
         }
         .project-link {
             font-size: 0.85em;
@@ -82,10 +119,22 @@
             border: 1px solid #238636;
             padding: 3px 8px;
             background-color: #161b22;
+            display: inline-block;
+            margin-top: 5px;
         }
         .project-link:hover {
             background-color: #238636;
             color: #ffffff;
+        }
+        
+        /* Penanda Buka/Tutup */
+        details[open] .project-title::before {
+            content: "[-] ";
+            color: #ff7b72;
+        }
+        details:not([open]) .project-title::before {
+            content: "[+] ";
+            color: #2ea043;
         }
 
         /* Support & Origin Boxes */
@@ -131,100 +180,171 @@
     <h2 class="section-title">-- FEATURED PROJECTS --</h2>
 
     <!-- KretekScan -->
-    <div class="project-item">
-        <a href="https://github.com/aleksandergrambelik-png/KretekScan" class="project-title">KretekScan v4.0</a>
-        <div class="project-meta">[ Polyglot | Java + C++ + Perl | Advanced TLS Fingerprinting ]</div>
-        <p class="project-desc">A custom, zero-dependency Polyglot Security Scanner built from scratch. Combines Java's native HTTP client, C++ raw sockets via JNI, and Perl regex parsing. Designed for deep manual header analysis and TLS fingerprint mimicking. No third-party libs. <em>"They scan ports. I read souls."</em></p>
-        <a href="https://github.com/aleksandergrambelik-png/KretekScan" class="project-link">> VIEW_REPO</a>
-    </div>
-    
+    <details>
+        <summary>
+            <span class="project-title">KretekScan v4.0</span>
+            <div class="project-meta">[ Polyglot | Java + C++ + Perl | Advanced TLS Fingerprinting ]</div>
+        </summary>
+        <div class="project-desc">
+            <p><strong>What it is:</strong> A custom, zero-dependency Polyglot Security Scanner.</p>
+            <p><strong>How it works:</strong> Combines Java's native HTTP client (for stable connections), C++ raw sockets via JNI (for high-speed port checks), and Perl regex (for heavy text parsing).</p>
+            <p><strong>Why it's different:</strong> Standard tools trigger WAFs. KretekScan mimics browser TLS fingerprints and uses custom headers to perform deep manual header analysis without getting blocked. No third-party libs. <em>"They scan ports. I read souls."</em></p>
+            <a href="https://github.com/aleksandergrambelik-png/KretekScan" class="project-link">> VIEW_REPO</a>
+        </div>
+    </details>
+
     <!-- SanderNotePad-Suite -->
-    <div class="project-item">
-        <a href="https://github.com/aleksandergrambelik-png/SanderNotePad-Suite" class="project-title">SanderNotePad-Suite</a>
-        <div class="project-meta">[ Android APK | Utility | Zero-Dependency ]</div>
-        <p class="project-desc">Hardcore Note-Taking Application. Features a terminal-style UI, offline OSINT subdomain enumeration, and Wikipedia scraping capabilities. Because why use a colorful note app when a black terminal does the job?</p>
-        <a href="https://github.com/aleksandergrambelik-png/SanderNotePad-Suite" class="project-link">> VIEW_REPO</a>
-    </div>
+    <details>
+        <summary>
+            <span class="project-title">SanderNotePad-Suite</span>
+            <div class="project-meta">[ Android APK | Utility | Zero-Dependency ]</div>
+        </summary>
+        <div class="project-desc">
+            <p><strong>What it is:</strong> A hardcore Note-Taking Application that does way more than just notes.</p>
+            <p><strong>Features:</strong> Terminal-style UI, offline OSINT subdomain enumeration (crt.sh + HackerTarget), Wikipedia scraping, and a built-in Tetris mini-game.</p>
+            <p><strong>Why it's different:</strong> Because why use a colorful 50MB note app when a 608KB black terminal can do OSINT and play Tetris at the same time?</p>
+            <a href="https://github.com/aleksandergrambelik-png/SanderNotePad-Suite" class="project-link">> VIEW_REPO</a>
+        </div>
+    </details>
 
     <!-- SanderDeflect -->
-    <div class="project-item">
-        <a href="https://github.com/aleksandergrambelik-png/SanderDeflect" class="project-title">SanderDeflect</a>
-        <div class="project-meta">[ Android APK | Defense | Zero-Dependency ]</div>
-        <p class="project-desc">Standalone Android Defense Dashboard. Features a Math Challenge access gate (good luck scripting that), Recon, Decoy HTML, Tarpit, Sinkhole JSON logging, and Payload Mirroring. Because why use a 50MB UI when 700KB does the job?</p>
-        <a href="https://github.com/aleksandergrambelik-png/SanderDeflect/releases" class="project-link">> DOWNLOAD_APK</a>
-    </div>
+    <details>
+        <summary>
+            <span class="project-title">SanderDeflect</span>
+            <div class="project-meta">[ Android APK | Defense | Zero-Dependency ]</div>
+        </summary>
+        <div class="project-desc">
+            <p><strong>What it is:</strong> Standalone Android Defense Dashboard.</p>
+            <p><strong>Features:</strong> Math Challenge access gate (blocks bots), Recon (HTTP Fetch), Decoy HTML (fake router login), Tarpit (port 8080 trap), Sinkhole JSON logging, and Payload Mirroring.</p>
+            <p><strong>Why it's different:</strong> It doesn't just defend; it trolls the attacker. The Math Challenge alone will make script kiddies cry.</p>
+            <a href="https://github.com/aleksandergrambelik-png/SanderDeflect/releases" class="project-link">> DOWNLOAD_APK</a>
+        </div>
+    </details>
 
     <!-- SanderShield -->
-    <div class="project-item">
-        <a href="https://github.com/aleksandergrambelik-png/SanderShield" class="project-title">SanderShield</a>
-        <div class="project-meta">[ Android APK | Scanner | Privacy ]</div>
-        <p class="project-desc">630KB Mobile Security Suite. Features Port Scanner, CVE Checker, 12-Header Vulnerability Scanner, Anti-Tracker, and GPS Guard. Yes, it's under 1MB. No, it won't drain your battery.</p>
-        <a href="https://github.com/aleksandergrambelik-png/SanderShield" class="project-link">> VIEW_REPO</a>
-    </div>
+    <details>
+        <summary>
+            <span class="project-title">SanderShield</span>
+            <div class="project-meta">[ Android APK | Scanner | Privacy ]</div>
+        </summary>
+        <div class="project-desc">
+            <p><strong>What it is:</strong> 630KB Mobile Security Suite.</p>
+            <p><strong>Features:</strong> Port Scanner, CVE Checker, 12-Header Vulnerability Scanner, Anti-Tracker, GPS Guard, and Tarpit Honeypot.</p>
+            <p><strong>Why it's different:</strong> Yes, it's under 1MB. No, it won't drain your battery. Pure Java, no root, no Termux.</p>
+            <a href="https://github.com/aleksandergrambelik-png/SanderShield" class="project-link">> VIEW_REPO</a>
+        </div>
+    </details>
 
     <!-- SanderGate -->
-    <div class="project-item">
-        <a href="https://github.com/aleksandergrambelik-png/SanderGate-APK" class="project-title">SanderGate</a>
-        <div class="project-meta">[ Android APK | Git Client | API ]</div>
-        <p class="project-desc">Native Android Git Client and Local API Firewall. Manage repository allowlists, commit directly via GitHub API, and monitor local proxy activity. Built for developers who are too lazy to open a laptop.</p>
-        <a href="https://github.com/aleksandergrambelik-png/SanderGate-APK" class="project-link">> VIEW_REPO</a>
-    </div>
+    <details>
+        <summary>
+            <span class="project-title">SanderGate</span>
+            <div class="project-meta">[ Android APK | Git Client | API ]</div>
+        </summary>
+        <div class="project-desc">
+            <p><strong>What it is:</strong> Native Android Git Client and Local API Firewall.</p>
+            <p><strong>Features:</strong> Manage repository allowlists, commit directly via GitHub API, monitor local proxy activity (Port 8080), PIN lock, and fingerprint unlock.</p>
+            <p><strong>Why it's different:</strong> Built for developers who are too lazy to open a laptop. Commit code directly from your phone using raw TCP sockets.</p>
+            <a href="https://github.com/aleksandergrambelik-png/SanderGate-APK" class="project-link">> VIEW_REPO</a>
+        </div>
+    </details>
 
     <!-- SanderHexDump -->
-    <div class="project-item">
-        <a href="https://github.com/aleksandergrambelik-png/SanderHexDump" class="project-title">SanderHexDump</a>
-        <div class="project-meta">[ Android APK | Forensics | Hex ]</div>
-        <p class="project-desc">Native Android Hex Editor and Reverse Engineering Tool. Inspect magic bytes, analyze APKs, and perform quick digital forensics on the go. Because real analysts read hex, not pretty UI colors.</p>
-        <a href="https://github.com/aleksandergrambelik-png/SanderHexDump" class="project-link">> VIEW_REPO</a>
-    </div>
+    <details>
+        <summary>
+            <span class="project-title">SanderHexDump</span>
+            <div class="project-meta">[ Android APK | Forensics | Hex ]</div>
+        </summary>
+        <div class="project-desc">
+            <p><strong>What it is:</strong> Native Android Hex Editor and Reverse Engineering Tool.</p>
+            <p><strong>Features:</strong> Inspect magic bytes (JPEG, PNG, APK, ELF), analyze binary structures, and perform quick digital forensics on the go.</p>
+            <p><strong>Why it's different:</strong> Because real analysts read hex, not pretty UI colors. No root required.</p>
+            <a href="https://github.com/aleksandergrambelik-png/SanderHexDump" class="project-link">> VIEW_REPO</a>
+        </div>
+    </details>
 
     <!-- SanderTrap -->
-    <div class="project-item">
-        <a href="https://github.com/aleksandergrambelik-png/SanderTrap" class="project-title">SanderTrap</a>
-        <div class="project-meta">[ Java Tool | Honeypot | Network ]</div>
-        <p class="project-desc">Advanced Honeypot with ReDoS protection, Tarpit, and JSONL logging. Detects SQLi, XSS, and Command Injection in real-time. Feed the attackers to the tarpit and watch them cry.</p>
-        <a href="https://github.com/aleksandergrambelik-png/SanderTrap" class="project-link">> VIEW_REPO</a>
-    </div>
+    <details>
+        <summary>
+            <span class="project-title">SanderTrap</span>
+            <div class="project-meta">[ Java Tool | Honeypot | Network ]</div>
+        </summary>
+        <div class="project-desc">
+            <p><strong>What it is:</strong> Advanced Honeypot with ReDoS protection.</p>
+            <p><strong>Features:</strong> Detects SQLi, XSS, and Command Injection in real-time. Tarpit engine holds attackers for up to 2 minutes. JSONL logging.</p>
+            <p><strong>Why it's different:</strong> Feed the attackers to the tarpit and watch them cry. Zero dependencies, pure Java Standard Library.</p>
+            <a href="https://github.com/aleksandergrambelik-png/SanderTrap" class="project-link">> VIEW_REPO</a>
+        </div>
+    </details>
 
     <!-- StealthDefense -->
-    <div class="project-item">
-        <a href="https://github.com/aleksandergrambelik-png/StealthDefense" class="project-title">StealthDefense</a>
-        <div class="project-meta">[ Java Tool | Defense | Tarpit ]</div>
-        <p class="project-desc">Minimalist Honeypot and Tarpit defense for Termux/PC. Built-in Clickjacking Protection and Barcode Guard (SQLi/XSS/LFI). Zero dependencies. Because your bloatware firewall is probably leaking data anyway.</p>
-        <a href="https://github.com/aleksandergrambelik-png/StealthDefense" class="project-link">> VIEW_REPO</a>
-    </div>
+    <details>
+        <summary>
+            <span class="project-title">StealthDefense</span>
+            <div class="project-meta">[ Java Tool | Defense | Tarpit ]</div>
+        </summary>
+        <div class="project-desc">
+            <p><strong>What it is:</strong> Minimalist Honeypot and Tarpit defense for Termux/PC.</p>
+            <p><strong>Features:</strong> Built-in Clickjacking Protection and Barcode Guard (SQLi/XSS/LFI filters). Dynamic banners (SSH/FTP/MySQL).</p>
+            <p><strong>Why it's different:</strong> Because your bloatware firewall is probably leaking data anyway.</p>
+            <a href="https://github.com/aleksandergrambelik-png/StealthDefense" class="project-link">> VIEW_REPO</a>
+        </div>
+    </details>
 
     <!-- SanderMultiVector -->
-    <div class="project-item">
-        <a href="https://github.com/aleksandergrambelik-png/SanderMultiVector" class="project-title">SanderMultiVector</a>
-        <div class="project-meta">[ Java Tool | Offensive | Bug Bounty ]</div>
-        <p class="project-desc">Hybrid Multi-Vector Bug Bounty Arsenal. Tests for SQLi, XSS, RCE, LFI, and API Injection. Built for mobile bug hunting. No, you don't need a 32GB RAM laptop to test a payload.</p>
-        <a href="https://github.com/aleksandergrambelik-png/SanderMultiVector" class="project-link">> VIEW_REPO</a>
-    </div>
+    <details>
+        <summary>
+            <span class="project-title">SanderMultiVector</span>
+            <div class="project-meta">[ Java Tool | Offensive | Bug Bounty ]</div>
+        </summary>
+        <div class="project-desc">
+            <p><strong>What it is:</strong> Hybrid Multi-Vector Bug Bounty Arsenal.</p>
+            <p><strong>Features:</strong> Tests for SQLi, XSS, RCE, LFI, and API Injection (NoSQL). Built for mobile bug hunting.</p>
+            <p><strong>Why it's different:</strong> No, you don't need a 32GB RAM laptop to test a payload. A phone and Termux are enough.</p>
+            <a href="https://github.com/aleksandergrambelik-png/SanderMultiVector" class="project-link">> VIEW_REPO</a>
+        </div>
+    </details>
 
     <!-- SanderScan -->
-    <div class="project-item">
-        <a href="https://github.com/aleksandergrambelik-png/SanderScan" class="project-title">SanderScan</a>
-        <div class="project-meta">[ Java Tool | Scanner | Termux ]</div>
-        <p class="project-desc">Lightweight LAN and Port Scanner for PC and Termux. Features 250-thread scanning, Banner Grabbing, and MAC Vendor Lookup. Your CPU might warm up. That is intentional.</p>
-        <a href="https://github.com/aleksandergrambelik-png/SanderScan" class="project-link">> VIEW_REPO</a>
-    </div>
+    <details>
+        <summary>
+            <span class="project-title">SanderScan</span>
+            <div class="project-meta">[ Java Tool | Scanner | Termux ]</div>
+        </summary>
+        <div class="project-desc">
+            <p><strong>What it is:</strong> Lightweight LAN and Port Scanner for PC and Termux.</p>
+            <p><strong>Features:</strong> 250-thread scanning, Banner Grabbing, MAC Vendor Lookup, OS detection (TTL). CSV/JSON export.</p>
+            <p><strong>Why it's different:</strong> Your CPU might warm up. That is intentional.</p>
+            <a href="https://github.com/aleksandergrambelik-png/SanderScan" class="project-link">> VIEW_REPO</a>
+        </div>
+    </details>
 
     <!-- SanderSuite-Linux -->
-    <div class="project-item">
-        <a href="https://github.com/aleksandergrambelik-png/SanderSuite-Linux" class="project-title">SanderSuite-Linux</a>
-        <div class="project-meta">[ Linux | Suite | Security ]</div>
-        <p class="project-desc">All-in-one offensive and defensive security suite for Linux. Combines Recon and Honeypot capabilities into a single framework. Pure logic, no garbage libraries.</p>
-        <a href="https://github.com/aleksandergrambelik-png/SanderSuite-Linux" class="project-link">> VIEW_REPO</a>
-    </div>
+    <details>
+        <summary>
+            <span class="project-title">SanderSuite-Linux</span>
+            <div class="project-meta">[ Linux | Suite | Security ]</div>
+        </summary>
+        <div class="project-desc">
+            <p><strong>What it is:</strong> All-in-one offensive and defensive security suite for Linux.</p>
+            <p><strong>Features:</strong> Combines Recon (SanderScan) and Honeypot (SanderTrap) capabilities into a single framework.</p>
+            <p><strong>Why it's different:</strong> Pure logic, no garbage libraries.</p>
+            <a href="https://github.com/aleksandergrambelik-png/SanderSuite-Linux" class="project-link">> VIEW_REPO</a>
+        </div>
+    </details>
 
     <!-- Awesome Indonesia -->
-    <div class="project-item">
-        <a href="https://github.com/aleksandergrambelik-png/awesome-indonesia-repo" class="project-title">Awesome Indonesia</a>
-        <div class="project-meta">[ Contribution | Open Source ]</div>
-        <p class="project-desc">A curated list of amazingly awesome repositories created and contributed by Indonesian people. Yes, I contributed. No, I don't need a badge for it.</p>
-        <a href="https://github.com/aleksandergrambelik-png/awesome-indonesia-repo" class="project-link">> VIEW_REPO</a>
-    </div>
+    <details>
+        <summary>
+            <span class="project-title">Awesome Indonesia</span>
+            <div class="project-meta">[ Contribution | Open Source ]</div>
+        </summary>
+        <div class="project-desc">
+            <p><strong>What it is:</strong> A curated list of amazingly awesome repositories created and contributed by Indonesian people.</p>
+            <p><strong>Why it's different:</strong> Yes, I contributed. No, I don't need a badge for it. I'm just doing my part for the community.</p>
+            <a href="https://github.com/aleksandergrambelik-png/awesome-indonesia-repo" class="project-link">> VIEW_REPO</a>
+        </div>
+    </details>
 
     <!-- SUPPORT SECTION -->
     <div class="support-box">
